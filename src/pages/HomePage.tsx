@@ -29,9 +29,35 @@ export const HomePage = () => {
 
 
             <section className="mt-12">
+                <div className="mb-4 flex items-center justify-between gap-3">
+                    <button
+                        type="button"
+                        onClick={() => setIndex((value) => (value - 1 + categories.length) % categories.length)}
+                        className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                    >
+                        Előző
+                    </button>
+
+                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                        {index + 1} / {categories.length}
+                    </p>
+
+                    <button
+                        type="button"
+                        onClick={() => setIndex((value) => (value + 1) % categories.length)}
+                        className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                    >
+                        Következő
+                    </button>
+                </div>
+
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    {categories.map((category) => (
-                        <CategoryCard categoryName={category.name} categoryImageSrc={category.imgSrc} />
+                    {visibleCategories.map((category) => (
+                        <CategoryCard
+                            key={category.name}
+                            categoryName={category.name}
+                            categoryImageSrc={category.imgSrc}
+                        />
                     ))}
                 </div>
             </section>
